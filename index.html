@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toy Clinic</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- écran chargement -->
+    <main class="loader" aria-label="Chargement de Toy Clinic">
+      <img class="loader__logo" src="img/Logo_610x465px.png" alt="Toy Clinic" />
+
+      <div class="loader__bar" aria-hidden="true">
+        <span class="loader__progress"></span>
+      </div>
+    </main>
+
+    <!-- écran après intro -->
+    <section class="story-scene" aria-label="Scène du livre">
+      <canvas id="bookCanvas" class="story-scene__canvas"></canvas>
+      <div class="story-scene__next-scene" aria-hidden="true" data-page="1">
+        <div class="story-scene__page-bg" data-page-image="1"></div>
+        <div class="story-scene__page-bg" data-page-image="2"></div>
+        <div class="story-scene__page-bg" data-page-image="3"></div>
+        <div class="story-scene__page-bg" data-page-image="4"></div>
+        <div class="story-scene__page-bg" data-page-image="5"></div>
+        <div class="story-scene__page-bg" data-page-image="6"></div>
+        <div class="story-scene__page-bg" data-page-image="7"></div>
+        <div class="story-scene__page-bg" data-page-image="8"></div>
+        <div class="story-scene__page-bg" data-page-image="9"></div>
+        <div class="story-scene__page-bg" data-page-image="10"></div>
+        <div class="story-scene__page-bg" data-page-image="11"></div>
+        <div class="story-scene__page-bg" data-page-image="12"></div>
+      </div>
+      <div class="story-scene__page-turn" aria-hidden="true"></div>
+      <button
+        class="story-scene__page-button story-scene__page-button--left"
+        type="button"
+        aria-label="Page precedente"
+      >
+        <svg
+          class="story-scene__page-button-icon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path d="M15 5 8 12l7 7" />
+        </svg>
+      </button>
+      <button
+        class="story-scene__page-button story-scene__page-button--right"
+        type="button"
+        aria-label="Page suivante"
+      >
+        <svg
+          class="story-scene__page-button-icon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path d="m9 5 7 7-7 7" />
+        </svg>
+      </button>
+      <div class="story-scene__entry-reveal" aria-hidden="true"></div>
+      <button
+        class="toy-reset"
+        type="button"
+        aria-label="Réinitialiser les jouets"
+      >
+        <svg class="toy-reset__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18.1 8.5a7 7 0 0 0-12.2 1.7" />
+          <path d="M5.6 6.6v3.8h3.8" />
+          <path d="M5.9 15.5a7 7 0 0 0 12.2-1.7" />
+          <path d="M18.4 17.4v-3.8h-3.8" />
+        </svg>
+      </button>
+    </section>
+
+    <script type="module">
+      import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+
+      window.THREE = THREE;
+
+      const script = document.createElement("script");
+      script.src = "script.js";
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>
